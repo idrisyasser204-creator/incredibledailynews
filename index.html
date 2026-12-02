@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f1">
+  <meta name="description" content="Incredible Daily News brings you Nigerian and world news, learning resources, examination practice, and opportunities.">
+  <meta property="og:title" content="Incredible Daily News | Stay informed. Move forward.">
+  <meta property="og:description" content="Independent news, practical learning, and opportunities for what comes next.">
+  <meta property="og:type" content="website">
+  <title>Incredible Daily News | Stay informed. Move forward.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="account.js" defer></script>
+  <script src="dashboard.js" defer></script>
+  <script src="academy.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="announcement" id="announcement">
+    <span class="announcement-label">THE DAILY BRIEF</span>
+    <p>News that keeps you informed. Learning that takes you further.</p>
+    <button class="announcement-close" aria-label="Dismiss announcement" type="button">×</button>
+  </div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="Incredible Daily News home">
+      <span class="wordmark-mark">ID<span>N</span></span>
+      <span class="wordmark-name">INCREDIBLE<br>DAILY NEWS</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="#latest">News</a>
+      <a href="#watch">IDN TV</a>
+      <a href="#audio">IDN Radio</a>
+      <a href="#learn">Education</a>
+      <a href="#market">Market</a>
+      <a href="#connect">Connect</a>
+      <a href="#digital-services">Digital Services</a>
+      <a href="#about">About IDN</a>
+      <a href="mailto:incredibledailynews@zohomail.com">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="text-button search-toggle" type="button" aria-expanded="false" aria-controls="site-search">Search</button>
+      <button class="text-button account-button" id="account-button" type="button">Sign in</button>
+      <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
+    </div>
+    <form class="site-search" id="site-search" role="search" hidden>
+      <label for="search-input">Search news and opportunities</label>
+      <input id="search-input" type="search" placeholder="Try “education” or “Nigeria”">
+      <button type="submit">Find stories</button>
+    </form>
+  </header>
+
+  <main id="main">
+    <section class="ticker" aria-label="Breaking news">
+      <span class="ticker-label"><span class="live-dot"></span> JUST IN</span>
+      <p id="breaking-news-text">Welcome to IDN. Our newsroom is preparing its first verified reports.</p>
+      <a href="#latest">The latest <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="lead-section page-width" id="home" aria-labelledby="lead-heading">
+      <div class="section-kicker"><span id="edition-date"></span><span class="kicker-rule"></span><span>INDEPENDENT. INFORMED. NIGERIAN.</span></div>
+      <div class="lead-grid">
+        <article class="lead-story">
+          <a class="image-link lead-image" href="#latest" aria-label="Explore the latest stories">
+            <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1500&q=85" alt="National Assembly building in Abuja" fetchpriority="high">
+            <span class="image-credit">PHOTO: IDN EDITORIAL / DEMO IMAGE</span>
+          </a>
+          <div class="lead-copy">
+            <span class="eyebrow">THE IDN NEWSROOM</span>
+            <h1 id="lead-heading">A clearer view of the stories shaping Nigeria.</h1>
+            <p>Independent reporting, useful context, and practical learning for a country moving forward.</p>
+            <a class="button button-dark" href="#latest">Explore the newsroom <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <aside class="lead-rail" aria-label="Today's highlights">
+          <div class="rail-heading"><span>IN FOCUS</span><span>01 — 03</span></div>
+          <article class="rail-story">
+            <span class="category-label">LEARNING</span>
+            <h2><a href="#practice">Build confidence before exam day</a></h2>
+            <p>Try a short practice set and review every answer.</p>
+            <a class="arrow-link" href="#practice" aria-label="Go to examination practice">↗</a>
+          </article>
+          <article class="rail-story">
+            <span class="category-label">OPPORTUNITY</span>
+            <h2><a href="#opportunities">Find your next place to learn</a></h2>
+            <p>Browse opportunities and check each official source.</p>
+            <a class="arrow-link" href="#opportunities" aria-label="Browse scholarships">↗</a>
+          </article>
+          <div class="rail-note"><span class="note-mark">i</span><p>Stories shown here are clearly marked development demos, not verified reporting.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="latest-section section-band" id="latest" aria-labelledby="latest-heading">
+      <div class="page-width">
+        <div class="section-heading">
+          <div><span class="eyebrow">THE NEWSROOM</span><h2 id="latest-heading">Latest stories<span class="red-period">.</span></h2></div>
+          <div class="feed-controls">
+            <label class="visually-hidden" for="category-filter">Filter stories by category</label>
+            <select id="category-filter"><option value="all">All coverage</option></select>
+            <label class="visually-hidden" for="sort-filter">Sort stories</label>
+            <select id="sort-filter"><option value="latest">Latest first</option><option value="featured">Featured first</option></select>
+          </div>
+        </div>
+        <nav class="category-rail" id="category-rail" aria-label="Browse news categories"></nav>
+        <p class="dashboard-status" id="news-live-status" aria-live="polite">Published newsroom is connecting when Supabase is configured.</p>
+        <div class="news-grid" id="news-grid" aria-live="polite"></div>
+        <p class="empty-state" id="news-empty" hidden>No demo stories match those filters. Try another category or search.</p>
+        <div class="feed-footer"><span class="demo-note" id="news-source-note">DEVELOPMENT DEMOS · NOT VERIFIED NEWS</span><button class="button button-outline" id="load-more" type="button">Load more stories <span aria-hidden="true">↓</span></button></div>
+      </div>
+    </section>
+
+    <section class="learning-section page-width" id="learn" aria-labelledby="learning-heading">
+      <div class="learning-intro">
+        <div><span class="eyebrow">IDN LEARNING</span><h2 id="learning-heading">Make your next<br><em>move a smart one.</em></h2></div>
+        <p>Clear explanations and focused practice for the exams ahead. Start with a subject, then learn at your own pace.</p>
+        <a class="button button-red" href="#practice">Start learning <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="subject-area">
+        <div class="subject-heading"><h3>Browse the curriculum</h3><span>OFFICIAL CONTENT IS REVIEWED BEFORE PUBLICATION</span></div>
+        <div class="academy-filters">
+          <label>Education level<select id="academy-level"><option value="">Loading levels…</option></select></label>
+          <label>Curriculum version<select id="academy-curriculum"><option value="">Any curriculum version</option></select></label>
+          <label>Examination board<select id="academy-board"><option value="">Any examination board</option></select></label>
+          <label>Academic session or syllabus year<input id="academy-session" maxlength="24" placeholder="Optional"></label>
+        </div>
+        <div class="academy-catalogue" id="academy-catalogue" aria-live="polite">
+          <p class="academy-status">Loading the verified course catalogue…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="practice-section" id="practice" aria-labelledby="practice-heading">
+      <div class="page-width practice-layout">
+        <div class="practice-copy">
+          <span class="eyebrow">THE PRACTICE ROOM</span>
+          <h2 id="practice-heading">Practice with<br><em>purpose.</em></h2>
+          <p>Preview only: this short sample quiz runs in the browser and is not a secure examination or saved student result.</p>
+          <div class="exam-select-wrap"><label for="exam-select">Choose your exam</label><select id="exam-select"><option>JAMB UTME</option><option>WAEC</option><option>NECO</option></select></div>
+          <div class="practice-meta"><span><b>03</b> QUESTIONS</span><span><b>UNTIMED</b> PRACTICE</span></div>
+        </div>
+        <div class="quiz-panel" id="quiz-panel">
+          <div class="quiz-topline"><span id="quiz-progress">READY WHEN YOU ARE</span><span class="quiz-dot">●</span></div>
+          <div id="quiz-content"><h3>Three questions.<br>A little more confidence.</h3><p>Original practice questions with explanations after you submit.</p><button class="button button-dark" id="start-quiz" type="button">Start practice <span aria-hidden="true">→</span></button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="opportunities-section page-width" id="opportunities" aria-labelledby="opportunities-heading">
+      <div class="section-heading opportunity-heading">
+        <div><span class="eyebrow">ROOM TO GROW</span><h2 id="opportunities-heading">Open opportunities<span class="red-period">.</span></h2></div>
+        <p>Always confirm eligibility and deadlines with the official provider before applying.</p>
+      </div>
+      <div class="opportunity-filters">
+        <label>Country<select id="country-filter"><option value="all">All countries</option></select></label>
+        <label>Study level<select id="level-filter"><option value="all">All levels</option></select></label>
+        <span class="demo-note">ILLUSTRATIVE LISTINGS · VERIFY BEFORE APPLYING</span>
+      </div>
+      <div class="opportunity-list" id="opportunity-list" aria-live="polite"></div>
+      <p class="empty-state" id="opportunity-empty" hidden>No demo opportunities match those filters.</p>
+      <div class="ad-slot"><span>ADVERTISEMENT</span><p>Reserved placement. No campaign is active.</p></div>
+    </section>
+
+    <section class="watch-section" id="watch" aria-labelledby="watch-heading">
+      <div class="page-width watch-inner">
+        <div><span class="eyebrow">IDN WATCH</span><h2 id="watch-heading">Stories worth<br>seeing.</h2></div>
+        <div class="watch-message"><span class="play-mark" aria-hidden="true">▶</span><div><h3>Video desk coming soon</h3><p>We will publish authorized video reports here when our media library is ready.</p></div></div>
+      </div>
+    </section>
+
+    <section class="media-market-section page-width" aria-label="Audio and marketplace">
+      <article class="service-placeholder" id="audio"><span class="eyebrow">IDN SOUND</span><h2>Music &amp; Radio</h2><p>No licensed tracks or configured live radio stream are available in this preview.</p><span class="service-status">PLAYBACK NOT CONFIGURED</span></article>
+      <article class="service-placeholder" id="market"><span class="eyebrow">IDN MARKET</span><h2>Learning materials, responsibly sourced.</h2><p>No products or checkout are available yet. Payment and seller verification must be configured before launch.</p><span class="service-status">MARKETPLACE NOT OPEN</span></article>
+    </section>
+
+    <section class="media-market-section page-width" aria-label="Community and digital services">
+      <article class="service-placeholder" id="connect"><span class="eyebrow">IDN CONNECT</span><h2>Community is next.</h2><p>Public community profiles and moderated discussions will open after account and moderation controls are enabled.</p><span class="service-status">COMMUNITY NOT OPEN</span></article>
+      <article class="service-placeholder" id="digital-services"><span class="eyebrow">IDN DIGITAL</span><h2>Digital services, with clear scope.</h2><p>Service enquiries will be published with real pricing and verified delivery terms before accepting customers.</p><span class="service-status">BOOKINGS NOT OPEN</span></article>
+    </section>
+
+    <section class="newsletter-section page-width" aria-labelledby="newsletter-heading">
+      <div><span class="eyebrow">THE IDN BRIEFING</span><h2 id="newsletter-heading">A better-informed<br>day starts here.</h2></div>
+      <form class="newsletter-form" id="newsletter-form"><label for="newsletter-email">Get newsroom updates in your inbox.</label><div class="newsletter-input"><input type="email" id="newsletter-email" placeholder="Your email address" required><button type="submit" aria-label="Submit email">Join ↗</button></div><p id="newsletter-message" aria-live="polite">Demo only. Your address will not be stored or sent.</p></form>
+    </section>
+
+    <section class="dashboard-section page-width" id="dashboards" hidden aria-labelledby="dashboard-heading">
+      <div class="section-heading dashboard-heading">
+        <div>
+          <span class="eyebrow">IDN STAFF TOOLS</span>
+          <h2 id="dashboard-heading">Verified staff dashboards<span class="red-period">.</span></h2>
+        </div>
+        <p>Access is limited to verified accounts with editor or executive roles. The underlying tables must exist in Supabase before live data loads.</p>
+      </div>
+      <div class="dashboard-grid dashboard-grid-wide">
+        <article class="dashboard-panel" id="worker-dashboard" hidden>
+          <h3>Worker management</h3>
+          <p id="worker-status" class="dashboard-status">Checking access…</p>
+          <form id="worker-form" class="dashboard-form">
+            <p class="dashboard-summary">Assigns an existing verified Auth account. Invite or create the account in Supabase Auth first; IDN never handles worker passwords.</p>
+            <label>User ID<input id="worker-user-id" name="workerUserId" placeholder="uuid of verified account" required></label>
+            <label>Department<select id="worker-department" name="department"></select></label>
+            <label>Title<input id="worker-title" name="workerTitle" maxlength="100" required></label>
+            <label>Role<select id="worker-role" name="workerRole"><option value="editor">Editor</option><option value="admin">CEO / Admin</option></select></label>
+            <label>Status<select id="worker-status-select" name="workerStatus"><option value="active">Active</option><option value="suspended">Suspended</option><option value="removed">Removed</option></select></label>
+            <button class="button button-dark" type="submit">Add or update worker</button>
+          </form>
+          <hr class="dashboard-divider">
+          <h4>Current staff</h4>
+          <ul id="worker-list" class="dashboard-list compact"></ul>
+          <hr class="dashboard-divider">
+          <h4>Assign task</h4>
+          <form id="task-form" class="dashboard-form">
+            <label>Assignee user ID<input id="task-user-id" name="taskUserId" placeholder="worker user id" required></label>
+            <label>Task title<input id="task-title" name="taskTitle" maxlength="200" required></label>
+            <label>Due date<input id="task-due" name="taskDue" type="datetime-local"></label>
+            <label>Task details<textarea id="task-description" name="taskDescription" rows="4" required></textarea></label>
+            <button class="button button-dark" type="submit">Assign task</button>
+          </form>
+          <ul id="task-list" class="dashboard-list compact"></ul>
+        </article>
+
+        <article class="dashboard-panel" id="editorial-dashboard" hidden>
+          <h3>Editorial workflow</h3>
+          <p id="editorial-status" class="dashboard-status">Checking access…</p>
+          <form id="article-form" class="dashboard-form">
+            <label>Title<input id="article-title" name="articleTitle" maxlength="200" required></label>
+            <label>Category<input id="article-category" name="articleCategory" maxlength="80" value="News" required></label>
+            <label>Summary<textarea id="article-summary" name="articleSummary" rows="3" required></textarea></label>
+            <label>Body<textarea id="article-body" name="articleBody" rows="7" required></textarea></label>
+            <label>Image URL<input id="article-image" name="articleImage" type="url" placeholder="https://..." ></label>
+            <label>Upload image<input id="article-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><button class="button button-outline" id="upload-article-image" type="button">Upload image</button></label>
+            <label>Video URL<input id="article-video" name="articleVideo" type="url" placeholder="https://..." ></label>
+            <label>Upload video<input id="article-video-file" type="file" accept="video/mp4,video/webm"><button class="button button-outline" id="upload-article-video" type="button">Upload video</button></label>
+            <p class="dashboard-summary">Uploaded newsroom media is publicly accessible. Upload only cleared material. Limit: 50 MB per file.</p>
+            <div class="button-row">
+              <button class="button button-dark" type="submit">Save draft</button>
+              <button class="button button-outline" id="submit-article-review" type="button">Submit for review</button>
+            </div>
+          </form>
+          <hr class="dashboard-divider">
+          <h4>My drafts and submissions</h4>
+          <ul id="article-list" class="dashboard-list compact"></ul>
+        </article>
+
+        <article class="dashboard-panel" id="ceo-dashboard" hidden>
+          <h3>CEO dashboard</h3>
+          <p id="ceo-status" class="dashboard-status">Checking access…</p>
+          <div id="ceo-summary" class="dashboard-summary-block"></div>
+          <h4>Breaking news</h4>
+          <form id="breaking-news-form" class="dashboard-form">
+            <label class="account-check"><input id="breaking-news-enabled" type="checkbox"> Publish a verified breaking-news banner</label>
+            <label>Banner text<textarea id="breaking-news-text-input" rows="3" maxlength="500" placeholder="Only publish text confirmed for public release"></textarea></label>
+            <button class="button button-dark" type="submit">Save breaking-news setting</button>
+          </form>
+          <h4>Approval queue</h4>
+          <ul id="approval-list" class="dashboard-list compact"></ul>
+          <h4>Published articles</h4>
+          <ul id="published-list" class="dashboard-list compact"></ul>
+          <h4>Approval history</h4>
+          <ul id="approval-history" class="dashboard-list compact"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="about">
+    <div class="page-width footer-main">
+      <a class="wordmark footer-wordmark" href="#home"><span class="wordmark-mark">ID<span>N</span></span><span class="wordmark-name">INCREDIBLE<br>DAILY NEWS</span></a>
+      <p class="footer-tagline">NEWS THAT KEEPS YOU INFORMED</p>
+      <div class="footer-links"><a href="#latest">News</a><a href="#watch">TV</a><a href="#audio">Radio</a><a href="#learn">Education</a><a href="#market">Market</a><a href="#connect">Connect</a><a href="#digital-services">Digital Services</a><a href="mailto:incredibledailynews@zohomail.com">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    </div>
+    <div class="page-width footer-contact">
+      <p>Official contact: <a href="mailto:incredibledailynews@zohomail.com">incredibledailynews@zohomail.com</a></p>
+      <div class="footer-social" aria-label="Official social media account identifiers; profile links are not verified yet">
+        <span>Instagram <b>incredibledailynewedu</b></span>
+        <span>Facebook <b>Daily Musa</b></span>
+        <span>X <b>@incredDailynews</b></span>
+        <span>Reddit <b>u/incrdibledailynews</b></span>
+        <span>Snapchat <b>idn</b></span>
+      </div>
+    </div>
+    <div class="page-width footer-bottom"><span>© 2026 INCREDIBLE DAILY NEWS</span><span>INDEPENDENT. INFORMED. NIGERIAN.</span><span>DEVELOPMENT PREVIEW</span></div>
+  </footer>
+
+  <dialog class="article-dialog" id="article-dialog" aria-labelledby="dialog-title"><button class="dialog-close" type="button" aria-label="Close story">×</button><div id="dialog-content"></div></dialog>
+  <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title">
+    <div class="account-dialog-header"><div><span class="eyebrow">YOUR IDN ACCOUNT</span><h2 id="account-title">Sign in or create an account</h2></div><button class="dialog-close account-close" type="button" aria-label="Close account dialog">×</button></div>
+    <p class="account-notice" id="account-notice" role="status" aria-live="polite"></p>
+    <div id="account-auth">
+      <div class="account-tabs" aria-label="Account actions">
+        <button type="button" data-account-mode="signin" aria-pressed="true">Sign in</button>
+        <button type="button" data-account-mode="signup" aria-pressed="false">Create account</button>
+      </div>
+      <form id="sign-in-form" class="account-form">
+        <label for="login-email">Email address</label><input id="login-email" name="email" type="email" autocomplete="username" required>
+        <label for="login-password">Password</label><div class="password-input"><input id="login-password" name="password" type="password" autocomplete="current-password" required><button type="button" data-toggle-password="login-password" aria-label="Show password">Show</button></div>
+        <label class="account-check"><input id="remember-session" type="checkbox" checked> Keep me signed in on this device</label>
+        <button class="button button-dark" type="submit">Sign in</button>
+        <button class="account-text-button" id="forgot-password" type="button">Forgot password?</button>
+      </form>
+      <form id="sign-up-form" class="account-form" hidden>
+        <label for="signup-name">Full name</label><input id="signup-name" name="fullName" autocomplete="name" maxlength="100" required>
+        <label for="signup-username">Username</label><input id="signup-username" name="username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" aria-describedby="username-hint" required><small id="username-hint">3–24 letters, numbers, or underscores.</small>
+        <label for="signup-email">Email address</label><input id="signup-email" name="email" type="email" autocomplete="email" required>
+        <label for="signup-account-type">Account type</label><select id="signup-account-type" name="accountType"><option value="reader">Reader</option><option value="student">Student</option></select>
+        <label for="signup-password">Password</label><div class="password-input"><input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="12" required><button type="button" data-toggle-password="signup-password" aria-label="Show password">Show</button></div><small>Use at least 12 characters. Password security settings must also be enabled in Supabase.</small>
+        <label for="signup-password-confirm">Confirm password</label><input id="signup-password-confirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="12" required>
+        <label class="account-check"><input id="signup-terms" type="checkbox" required> I agree to the <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</label>
+        <button class="button button-dark" type="submit">Create account</button>
+      </form>
+      <form id="password-reset-form" class="account-form" hidden>
+        <p>Enter your account email. If it can receive reset messages, we’ll send a secure password-reset link.</p>
+        <label for="reset-email">Email address</label><input id="reset-email" type="email" autocomplete="email" required>
+        <button class="button button-dark" type="submit">Send reset link</button>
+        <button class="account-text-button" data-return-to-signin type="button">Back to sign in</button>
+      </form>
+      <form id="new-password-form" class="account-form" hidden>
+        <p>Choose a new password for your account.</p>
+        <label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password" minlength="12" required>
+        <label for="new-password-confirm">Confirm new password</label><input id="new-password-confirm" type="password" autocomplete="new-password" minlength="12" required>
+        <button class="button button-dark" type="submit">Update password</button>
+      </form>
+    </div>
+    <section id="account-profile" hidden>
+      <p id="profile-email" class="account-muted"></p>
+      <form id="profile-form" class="account-form">
+        <label for="profile-name">Full name</label><input id="profile-name" maxlength="100" required>
+        <label for="profile-username">Username</label><input id="profile-username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" required>
+        <label for="profile-account-type">Account type</label><select id="profile-account-type"><option value="reader">Reader</option><option value="student">Student</option></select>
+        <button class="button button-dark" type="submit">Save profile</button>
+      </form>
+      <button class="account-text-button" id="show-change-password" type="button">Change password</button>
+      <form id="change-password-form" class="account-form" hidden>
+        <label for="current-password">Current password</label><input id="current-password" type="password" autocomplete="current-password" required>
+        <label for="changed-password">New password</label><input id="changed-password" type="password" autocomplete="new-password" minlength="12" required>
+        <label for="changed-password-confirm">Confirm new password</label><input id="changed-password-confirm" type="password" autocomplete="new-password" minlength="12" required>
+        <button class="button button-dark" type="submit">Update password</button>
+        <small>If you do not have a password, sign out and use the password-reset link.</small>
+      </form>
+      <button class="account-text-button" id="sign-out-button" type="button">Sign out</button>
+    </section>
+    <section id="account-unverified" hidden>
+      <p>Your email must be verified before account features are available. Check your inbox for the verification message.</p>
+      <button class="account-text-button" id="sign-out-unverified" type="button">Sign out</button>
+    </section>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
